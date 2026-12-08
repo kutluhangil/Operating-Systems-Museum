@@ -3,7 +3,7 @@
 <img src="docs/media/hero.svg" alt="OS Museum — an exhibit case walking from the command line to an early GUI to a modern desktop, with each system's catalogue entry and a timeline" width="100%">
 
 <p>
-  <a href="https://osmuseum.vercel.app/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-visit%20the%20museum-e8735a?style=for-the-badge&labelColor=17120f"></a>
+  <a href="https://osmuseum.kutluhangil.dev/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-visit%20the%20museum-e8735a?style=for-the-badge&labelColor=17120f"></a>
   <img alt="React" src="https://img.shields.io/badge/React-Vite-3fbf7f?style=for-the-badge&labelColor=17120f">
   <img alt="R3F" src="https://img.shields.io/badge/3D%20wing-React%20Three%20Fiber-d9a441?style=for-the-badge&labelColor=17120f">
   <img alt="i18n" src="https://img.shields.io/badge/UI-TR%20%2F%20EN-e8735a?style=for-the-badge&labelColor=17120f">
@@ -12,7 +12,7 @@
 <p><em>A curated, interactive archive of 23 operating systems across five decades.<br>
 Every entry is a full exhibit: history, specs, trivia, editions and a boot you can watch.</em></p>
 
-<a href="https://osmuseum.vercel.app/"><img src="docs/screenshots/01-home-hero.png" alt="The museum lobby in daylight" width="100%"></a>
+<a href="https://osmuseum.kutluhangil.dev/"><img src="docs/screenshots/01-home-hero.png" alt="The museum lobby in daylight" width="100%"></a>
 
 </div>
 
