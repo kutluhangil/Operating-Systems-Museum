@@ -1,23 +1,25 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import { FavoritesProvider } from './context/FavoritesContext';
 import Home from './pages/Home';
-import Library from './pages/Library';
-import OSDetail from './pages/OSDetail';
-import Timeline from './pages/Timeline';
-import Compare from './pages/Compare';
-import Gallery from './pages/Gallery';
-import SoundGallery from './pages/SoundGallery';
-import Museum from './pages/MuseumMode';
-import Museum3D from './pages/Museum3D';
-import About from './pages/About';
-import Favorites from './pages/Favorites';
-import EasterEggs from './pages/EasterEggs';
 import { ThemeProvider } from './context/ThemeContext';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import BSOD from './components/ui/BSOD';
 import TerminalOverlay from './components/ui/TerminalOverlay';
+
+// Only the home page ships up front; the 3D museum alone pulls in three.js.
+const Library = lazy(() => import('./pages/Library'));
+const OSDetail = lazy(() => import('./pages/OSDetail'));
+const Timeline = lazy(() => import('./pages/Timeline'));
+const Compare = lazy(() => import('./pages/Compare'));
+const Gallery = lazy(() => import('./pages/Gallery'));
+const SoundGallery = lazy(() => import('./pages/SoundGallery'));
+const Museum = lazy(() => import('./pages/MuseumMode'));
+const Museum3D = lazy(() => import('./pages/Museum3D'));
+const About = lazy(() => import('./pages/About'));
+const Favorites = lazy(() => import('./pages/Favorites'));
+const EasterEggs = lazy(() => import('./pages/EasterEggs'));
 
 function App() {
   const { success, dosSuccess, reset, resetDos } = useKonamiCode();
@@ -29,6 +31,7 @@ function App() {
           {success && <BSOD onClose={reset} />}
           {dosSuccess && <TerminalOverlay onClose={resetDos} />}
           <Layout>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/"          element={<Home />} />
             <Route path="/timeline"  element={<Timeline />} />
@@ -43,6 +46,7 @@ function App() {
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/easter-eggs" element={<EasterEggs />} />
           </Routes>
+          </Suspense>
         </Layout>
       </Router>
     </FavoritesProvider>
